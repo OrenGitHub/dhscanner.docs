@@ -1,2 +1,1 @@
-fastapi
-uvicorn[standard]
+mkdocs-material==9.6.12
