@@ -3,7 +3,7 @@
 }
 
 .md-header__title .md-header__ellipsis::before {
-  content: "Dhscanner\A Static Code Analyzer\A Reachable Vulnerabilites Only - Built For Busy AppSec Teams";
+  content: "Dhscanner\A Static Code Analyzer\A Reachable Vulnerabilities Only - Built For Busy AppSec Teams";
   line-height: 1.5;
   white-space: pre;
   display: block;

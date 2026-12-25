@@ -10,7 +10,7 @@
       
       
       
-        <link rel="next" href="getting_started/ci_cd/">
+        <link rel="next" href="getting_started/cli/">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -72,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#home" class="md-skip">
+        <a href="#dhscanner" class="md-skip">
           Skip to content
         </a>
       
@@ -237,6 +237,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -248,6 +261,70 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-another-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why another scanner ?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-findings-in-real-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Real findings, in real code
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-scan-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a scan works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#talks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Talks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-involved" class="md-nav__link">
+    <span class="md-ellipsis">
+      Get involved
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -290,29 +367,6 @@
             Getting Started
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="getting_started/ci_cd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    CI/CD
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -614,6 +668,59 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-another-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why another scanner ?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#real-findings-in-real-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      Real findings, in real code
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-scan-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a scan works
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#talks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Talks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-involved" class="md-nav__link">
+    <span class="md-ellipsis">
+      Get involved
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -628,30 +735,107 @@
 
 
 
-<h1 id="home">Home<a class="headerlink" href="#home" title="Permanent link">&para;</a></h1>
-<p>Dhscanner is a highly-parallel static code analyzer ( <a href="https://en.wikipedia.org/wiki/Static_application_security_testing">SAST</a> engine ).
-It aims to compete with established solutions like <a href="https://semgrep.dev/index.html">Semgrep</a>,
-<a href="https://www.opengrep.dev/">Opengrep</a> and <a href="https://codeql.github.com/">CodeQl</a>, while being <strong>completely free</strong> for both
-public and <strong>private</strong> repositories. The feauture that allows it to
-discriminate false positive findings is its ability to sematically understand
-<strong>user-input sanitation</strong>. This feature enabled us to achieve a significantly low
-false alarms ratio compared to other SAST solutions. </p>
+<h1 id="dhscanner">Dhscanner<a class="headerlink" href="#dhscanner" title="Permanent link">&para;</a></h1>
+<p>Dhscanner is a <em>free and open-source</em> static code analyzer ( <a href="https://en.wikipedia.org/wiki/Static_application_security_testing">SAST</a> engine ).
+It builds a <em>knowledge base of code facts</em>, and exposes an API through which
+an off-the-shelf <em>LLM agent</em> can navigate the scan interactively.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>Dhscanner was built as a collaborative research
-effort by a team of programming languages Phd's from <a href="https://english.tau.ac.il/">Tel Aviv University</a>.</p>
+<p>Dhscanner is built as a collaborative research effort by a team of
+programming languages PhDs from <a href="https://english.tau.ac.il/">Tel Aviv University</a>.</p>
 </div>
-<p>There are three ways to use dhscanner:</p>
+<hr />
+<h2 id="why-another-scanner">Why another scanner ?<a class="headerlink" href="#why-another-scanner" title="Permanent link">&para;</a></h2>
+<p>Rule-based SAST runs a fixed list of patterns over the whole code base. On
+large applications you get <em>timeouts</em>, or <em>floods of false positives</em>
+that nobody has time to triage.</p>
+<p>Pointing an AI at the repo directly has the opposite problem. The model drowns
+in files, and burns most of its budget on plumbing: which file does this
+import come from ? which handler serves this route ? is this function ever
+called ?</p>
+<p>Dhscanner does the plumbing up front, so the AI can spend its time on the
+security question.</p>
+<div class="grid cards">
 <ul>
-<li>From <a href="getting_started/ci_cd/">CI/CD pipelines</a> ( 👈 preferred and easiest way )</li>
-<li>From the <a href="getting_started/cli/">CLI</a></li>
-<li>Use our "monstrous" server ( mostly for research )</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L21 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M14 6.11 8 4v11.89l1 .35v.26c0 .64.09 1.26.26 1.84L8 17.9l-5.34 2.07-.16.03a.5.5 0 0 1-.5-.5V4.38c0-.23.15-.41.36-.48L8 2l6 2.1L19.34 2h.16a.5.5 0 0 1 .5.5v9.31A6.48 6.48 0 0 0 15.5 10c-.5 0-1 .06-1.5.17z"/></svg></span> <em>Starts from your endpoints</em></p>
+<hr />
+<p>Every review starts where an attacker starts: a route, its parameters,
+and whether it requires authentication.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg></span> <em>Follows the data across files</em></p>
+<hr />
+<p>From the request parameter, through helpers and services in other files,
+all the way to the sink. Not just "this dangerous function exists
+somewhere".</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg></span> <em>Understands sanitizers and auth</em></p>
+<hr />
+<p>Validation, escaping and auth guards are part of the picture, which is
+what keeps false alarms on proper fixes low.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg></span> <em>One scanner, many stacks</em></p>
+<hr />
+<p>Rails, Django, Express, Next.js, NestJS, Laravel, Spring, ASP.NET and
+Go web apps are all reviewed the same way.</p>
+</li>
 </ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>It is possible to shift your non-research workload to our server.
-Please <a href="https://github.com/OrenGitHub/dhscanner/issues">open up an issue</a> if this is relevant for your needs.</p>
 </div>
+<hr />
+<h2 id="real-findings-in-real-code">Real findings, in real code<a class="headerlink" href="#real-findings-in-real-code" title="Permanent link">&para;</a></h2>
+<p>Dhscanner found a <em>path traversal ( CWE-22 )</em> in <a href="https://github.com/formbricks/formbricks">formbricks</a>, a
+highly starred TypeScript application. The maintainers acknowledged it, and it
+was <a href="https://github.com/formbricks/formbricks/releases/tag/4.0.0">fixed upstream in formbricks 4.0.0</a>.</p>
+<p>We are now scanning applications listed on
+<a href="https://hackerone.com/opportunities/all/search?asset_types=SOURCE_CODE&amp;ordering=Newest+programs">HackerOne bug bounty programs</a>, looking for <em>real dataflows from user
+input to a real sink</em>: a request parameter that ends up in a redirect, an
+HTTP request, a database query or a file path.</p>
+<hr />
+<h2 id="how-a-scan-works">How a scan works<a class="headerlink" href="#how-a-scan-works" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    src[(your code)] --&gt; map[build a map of&lt;br/&gt;the application]
+    map --&gt; eps[list every&lt;br/&gt;endpoint]
+    eps --&gt; agent{{AI agent reviews&lt;br/&gt;one endpoint at a time}}
+    agent --&gt; verdict[verdict per endpoint&lt;br/&gt;+ reasoning]</code></pre>
+<ol>
+<li><em>Map the application.</em> Every file is parsed, and imports, calls and
+   data flows are resolved across the whole code base.</li>
+<li><em>List the endpoints.</em> Routes, handlers, their parameters and their auth
+   requirements.</li>
+<li><em>Review each endpoint.</em> The AI agent asks targeted questions about the
+   map ( <em>does this parameter reach a SQL query ? is there an auth check
+   before it ?</em> ). Every question has a time limit, so a scan never hangs on
+   one corner of the code.</li>
+<li><em>Report.</em> A verdict per endpoint ( safe, suspicious, or inconclusive
+   when the agent ran out of budget ), with its reasoning and the full trail
+   of questions it asked and answers it got.</li>
+</ol>
+<p>Supported languages:
+<em>JavaScript, TypeScript, Python, PHP, Ruby, Go, C# and Java</em>.</p>
+<p>Everything runs locally in a single <code>docker compose</code> stack. <em>Your code does
+not leave your machine.</em></p>
+<hr />
+<h2 id="talks">Talks<a class="headerlink" href="#talks" title="Permanent link">&para;</a></h2>
+<ul>
+<li><em>OWASP IL 2025</em>: an objective way to compare SAST scanners, built on
+  dozens of real CVEs and their fixes. Where dhscanner catches the
+  vulnerability, where it raises a false alarm on the fix, and where it misses.
+  <a href="https://www.linkedin.com/posts/oren-ish-shalom-68156649_owasp-activity-7336662148623863810-MLCV">Watch the announcement</a>.</li>
+<li><em>OWASP IL 2026</em> ( October ): letting AI drive the scan, and a live demo
+  of the formbricks finding.</li>
+</ul>
+<hr />
+<h2 id="get-involved">Get involved<a class="headerlink" href="#get-involved" title="Permanent link">&para;</a></h2>
+<ul>
+<li><em>Run it</em> on an application you care about: <a href="getting_started/cli/">getting started</a>.</li>
+<li><em>Missing a sink, sanitizer or framework ?</em> <a href="https://github.com/OrenGitHub/dhscanner.runner/issues">Open an issue</a> with a
+  code example, and we will add it.</li>
+<li><em>Large open-source target ?</em> <a href="https://github.com/OrenGitHub/dhscanner.runner/issues">Open an issue</a>, we are happy to
+  lend compute.</li>
+</ul>
 
 
 
