@@ -169,7 +169,7 @@ not leave your machine.*
 
 ## Conferences
 
-??? abstract "[IVD24][ivd24], [BIU][biu]: The art and misery of writing a real-life CI/CD SAST engine"
+??? abstract "[IVD24][ivd24], [BIU][biu] The art and misery of writing a real-life CI/CD SAST engine"
     Designing a no-config, language and framework agnostic static analyzer,
     and settling the real tradeoffs behind a highly parallel design.
 
@@ -177,15 +177,25 @@ not leave your machine.*
   ![Israel Verification Day 2024, Bar-Ilan University](images/conferences/ivd-2024.jpg)
 </figure>
 
-<figure markdown>
-  ![OWASP IL 2025](images/conferences/placeholder.svg)
-  <figcaption>OWASP IL 2025</figcaption>
-</figure>
+??? abstract "[OWASP25][appsecil25], [IL][israel] SAST in-depth: The Hard Truth of False Positives"
+    A curated set of real-life CVEs and their patches, showing why false alarms
+    in SAST remain so stubbornly hard to eliminate.
 
 <figure markdown>
-  ![OWASP IL 2026](images/conferences/placeholder.svg)
-  <figcaption>OWASP IL 2026</figcaption>
+  ![OWASP AppSec Israel 2025, Tel Aviv](images/conferences/owasp-il-2025-a.jpg)
 </figure>
+
+??? abstract "[OWASP26][appsecil26], [IL][israel] LLMs as adaptive query planners for SAST"
+    A query-ready knowledge base of language and framework agnostic primitives,
+    driven adaptively by an LLM that spends its tokens on insight, not plumbing.
+
+<div class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/qxQ-kDdZk2o?start=238"
+          title="LLMs as adaptive query planners for SAST by Oren Ish Shalom"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="lazy" allowfullscreen></iframe>
+</div>
 
 ---
 
@@ -209,6 +219,9 @@ not leave your machine.*
 [ghost]: https://github.com/TryGhost/Ghost
 [ivd24]: https://sites.google.com/view/ivd-2024?pli=1&authuser=0
 [biu]: https://www.biu.ac.il/
+[appsecil25]: https://appsecil.org/2025/
+[israel]: https://en.wikipedia.org/wiki/Israel
+[appsecil26]: https://appsecil.org/2026/
 [sast]: https://en.wikipedia.org/wiki/Static_application_security_testing
 [tau]: https://english.tau.ac.il/
 [issues]: https://github.com/OrenGitHub/dhscanner.runner/issues
