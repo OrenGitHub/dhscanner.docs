@@ -1,6 +1,8 @@
 # Dhscanner
 
 Dhscanner is a *free* and *open-source* static code analyzer ( [SAST][sast] engine ).
+{ .stretch-line }
+
 It builds a knowledge base of code facts ( a logic program ), and exposes a
 REST API through which an off-the-shelf LLM agent can navigate the scan
 interactively.
@@ -11,52 +13,111 @@ interactively.
 
 ---
 
-## Why another scanner ?
+Static analysis in 2027 is changing fast. It now competes with out-of-the-box
+coding agents that can read and understand entire codebases. However, with
+today's release cadence, running an agent on *every* PR is not trivial. Cost is
+only one of the problems. Deciding when a specific suspicious code path is
+*no longer worth* spending tokens and time on is hard. Codebases are sometimes
+*huge*, with thousands of files and hundreds of endpoints.
 
-Rule-based SAST runs a fixed list of patterns over the whole code base. On
-large applications you get *timeouts*, or *floods of false positives*
-that nobody has time to triage.
+!!! success "Zero configuration"
+    No queries, sources or sinks to specify. Dhscanner does it all for you.
 
-Pointing an AI at the repo directly has the opposite problem. The model drowns
-in files, and burns most of its budget on plumbing: which file does this
-import come from ? which handler serves this route ? is this function ever
-called ?
+??? example "GitHub Actions ( copy paste )"
+    ```yaml
+    name: dhscanner
 
-Dhscanner does the plumbing up front, so the AI can spend its time on the
-security question.
+    on:
+      push:
+        branches:
+          - main
+      pull_request:
 
-<div class="grid cards" markdown>
+    jobs:
+      dhscanner:
+        runs-on: ubuntu-latest
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
--   :material-map-search:{ .lg .middle } *Starts from your endpoints*
+        steps:
+          - name: checkout the code to scan
+            uses: actions/checkout@v4
+            with:
+              path: app
 
-    ---
+          - name: checkout dhscanner
+            uses: actions/checkout@v4
+            with:
+              repository: OrenGitHub/dhscanner.runner
+              path: dhscanner
+              submodules: recursive
 
-    Every review starts where an attacker starts: a route, its parameters,
-    and whether it requires authentication.
+          - uses: actions/setup-python@v5
+            with:
+              python-version: '3.12'
 
--   :material-source-branch:{ .lg .middle } *Follows the data across files*
+          - name: credentials for the local dhscanner server
+            run: |
+              echo "APPROVED_URL_0=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+              echo "APPROVED_BEARER_TOKEN_0=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
 
-    ---
+          - name: start dhscanner
+            working-directory: dhscanner
+            run: |
+              docker compose \
+                -f compose/compose.base.yaml \
+                -f compose/compose.app.yaml \
+                -f compose/compose.fronts.yaml \
+                -f compose/compose.prebuilt.yaml \
+                -f compose/compose.workers.yaml \
+                -f compose/compose.agent.yaml \
+                up -d
+              for i in $(seq 1 30); do
+                curl -s -o /dev/null http://127.0.0.1:8000/ && break
+                sleep 2
+              done
+              pip install -r requirements.txt
 
-    From the request parameter, through helpers and services in other files,
-    all the way to the sink. Not just "this dangerous function exists
-    somewhere".
+          - name: build the knowledge base
+            working-directory: dhscanner
+            run: |
+              python -m cli run \
+                --create_knowledge_base_from ../app \
+                --ignore_testing_code true 2>&1 | tee kb.log
+              kb=$(awk -F 'kb filename: ' 'NF>1{print $2}' kb.log | awk '{print $1}' | tail -n 1)
+              test -n "$kb"
+              echo "KB=$kb" >> "$GITHUB_ENV"
 
--   :material-shield-lock:{ .lg .middle } *Understands sanitizers and auth*
+          - name: run the agent
+            working-directory: dhscanner
+            run: python -m agent.loop --use_kb "$KB" | tee scan.log
 
-    ---
+          - name: upload the full trace
+            if: always()
+            uses: actions/upload-artifact@v4
+            with:
+              name: dhscanner-trace
+              path: dhscanner/agent/.scan_traces/
+              include-hidden-files: true
 
-    Validation, escaping and auth guards are part of the picture, which is
-    what keeps false alarms on proper fixes low.
+          - name: fail on suspicious endpoints
+            working-directory: dhscanner
+            run: |
+              if grep -qE 'verdict\[suspicious *\]: *[1-9]' scan.log; then
+                echo "dhscanner found suspicious endpoints"
+                exit 1
+              fi
+    ```
 
--   :material-translate:{ .lg .middle } *One scanner, many stacks*
+---
 
-    ---
+To the best of our knowledge, dhscanner is the only open-source static
+analyzer that defines a proper API to the knowledge base representation of the
+code. The documentation of this API is maintained on [Hackage][kbapi].
 
-    Rails, Django, Express, Next.js, NestJS, Laravel, Spring, ASP.NET and
-    Go web apps are all reviewed the same way.
-
-</div>
+!!! tip "Free and open source"
+    Dhscanner is licensed under [AGPL-3.0][agpl]. You can start scanning your
+    application *today*.
 
 ---
 
@@ -122,6 +183,8 @@ not leave your machine.*
 - *Large open-source target ?* [Open an issue][issues], we are happy to
   lend compute.
 
+[agpl]: https://github.com/OrenGitHub/dhscanner.runner/blob/main/LICENSE
+[kbapi]: https://hackage.haskell.org/package/dhscanner-kbapi/docs/Kbapi.html
 [sast]: https://en.wikipedia.org/wiki/Static_application_security_testing
 [formbricks]: https://github.com/formbricks/formbricks
 [formbricks-fix]: https://github.com/formbricks/formbricks/releases/tag/4.0.0

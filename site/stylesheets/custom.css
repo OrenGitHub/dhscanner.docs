@@ -32,3 +32,22 @@
   font-size: 20px;
   line-height: 1.5;
 }
+/* justified body text, like Word / Google Docs */
+.md-typeset p,
+.md-typeset li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* a one-line paragraph stretched edge to edge, glued to the paragraph below */
+.md-typeset p.stretch-line {
+  margin-bottom: 0;
+}
+.md-typeset p.stretch-line + p {
+  margin-top: 0;
+}
+@media screen and (min-width: 60em) {
+  .md-typeset p.stretch-line {
+    text-align-last: justify;
+  }
+}

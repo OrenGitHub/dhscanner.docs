@@ -2,6 +2,9 @@ site_name: Dhscanner
 theme:
   name: material
   custom_dir: overrides 
+  icon:
+    admonition:
+      example: material/clipboard-text-outline
   palette:
     - scheme: default
       primary: indigo
