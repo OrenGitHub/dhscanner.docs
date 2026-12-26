@@ -304,9 +304,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#talks" class="md-nav__link">
+  <a href="#conferences" class="md-nav__link">
     <span class="md-ellipsis">
-      Talks
+      Conferences
     </span>
   </a>
   
@@ -692,9 +692,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#talks" class="md-nav__link">
+  <a href="#conferences" class="md-nav__link">
     <span class="md-ellipsis">
-      Talks
+      Conferences
     </span>
   </a>
   
@@ -835,7 +835,10 @@ only one of the problems. Deciding when a specific suspicious code path is
 <hr />
 <p>To the best of our knowledge, dhscanner is the only open-source static
 analyzer that defines a proper API to the knowledge base representation of the
-code. The documentation of this API is maintained on <a href="https://hackage.haskell.org/package/dhscanner-kbapi/docs/Kbapi.html">Hackage</a>.</p>
+code. The documentation of this API is maintained on <em><a href="https://hackage.haskell.org/package/dhscanner-kbapi/docs/Kbapi.html">Hackage</a></em>.
+It is meant for both human and LLM consumption. The agents that steer the
+exploration loop use its auto-generated <em><a href="https://spec.openapis.org/oas/v3.0.3.html#schema-object">OpenAPI JSON schema</a></em>. See the exact details in the
+<em><a href="https://github.com/OrenGitHub/dhscanner.kbapi/blob/main/query.schema.json">GitHub Action</a></em>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Free and open source</p>
 <p>Dhscanner is licensed under <a href="https://github.com/OrenGitHub/dhscanner.runner/blob/main/LICENSE">AGPL-3.0</a>. You can start scanning your
@@ -843,13 +846,89 @@ application <em>today</em>.</p>
 </div>
 <hr />
 <h2 id="real-findings-in-real-code">Real findings, in real code<a class="headerlink" href="#real-findings-in-real-code" title="Permanent link">&para;</a></h2>
-<p>Dhscanner found a <em>path traversal ( CWE-22 )</em> in <a href="https://github.com/formbricks/formbricks">formbricks</a>, a
-highly starred TypeScript application. The maintainers acknowledged it, and it
-was <a href="https://github.com/formbricks/formbricks/releases/tag/4.0.0">fixed upstream in formbricks 4.0.0</a>.</p>
-<p>We are now scanning applications listed on
-<a href="https://hackerone.com/opportunities/all/search?asset_types=SOURCE_CODE&amp;ordering=Newest+programs">HackerOne bug bounty programs</a>, looking for <em>real dataflows from user
-input to a real sink</em>: a request parameter that ends up in a redirect, an
-HTTP request, a database query or a file path.</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Stars</th>
+<th>Stack</th>
+<th>Files</th>
+<th>Endpoints</th>
+<th>Scan time</th>
+<th>Suspicious</th>
+<th>Cost</th>
+<th>Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nopSolutions/nopCommerce">nopCommerce</a></td>
+<td>10.2k</td>
+<td>C# / ASP.NET Core</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/docusealco/docuseal">DocuSeal</a></td>
+<td>19.4k</td>
+<td>Ruby / Rails</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/netbox-community/netbox">NetBox</a></td>
+<td>22.2k</td>
+<td>Python / Django</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/grafana/grafana">Grafana</a></td>
+<td>78.7k</td>
+<td>Go</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/thingsboard/thingsboard">ThingsBoard</a></td>
+<td>22.8k</td>
+<td>Java / Spring</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/TryGhost/Ghost">Ghost</a></td>
+<td>56.1k</td>
+<td>JavaScript / Express</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="how-a-scan-works">How a scan works<a class="headerlink" href="#how-a-scan-works" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -875,15 +954,25 @@ HTTP request, a database query or a file path.</p>
 <p>Everything runs locally in a single <code>docker compose</code> stack. <em>Your code does
 not leave your machine.</em></p>
 <hr />
-<h2 id="talks">Talks<a class="headerlink" href="#talks" title="Permanent link">&para;</a></h2>
-<ul>
-<li><em>OWASP IL 2025</em>: an objective way to compare SAST scanners, built on
-  dozens of real CVEs and their fixes. Where dhscanner catches the
-  vulnerability, where it raises a false alarm on the fix, and where it misses.
-  <a href="https://www.linkedin.com/posts/oren-ish-shalom-68156649_owasp-activity-7336662148623863810-MLCV">Watch the announcement</a>.</li>
-<li><em>OWASP IL 2026</em> ( October ): letting AI drive the scan, and a live demo
-  of the formbricks finding.</li>
-</ul>
+<h2 id="conferences">Conferences<a class="headerlink" href="#conferences" title="Permanent link">&para;</a></h2>
+<details class="abstract">
+<summary><a href="https://sites.google.com/view/ivd-2024?pli=1&amp;authuser=0">IVD24</a>, <a href="https://www.biu.ac.il/">BIU</a>: The art and misery of writing a real-life CI/CD SAST engine</summary>
+<p>Designing a no-config, language and framework agnostic static analyzer,
+and settling the real tradeoffs behind a highly parallel design.</p>
+</details>
+<figure>
+<p><img alt="Israel Verification Day 2024, Bar-Ilan University" src="images/conferences/ivd-2024.jpg" /></p>
+</figure>
+<figure>
+<p><img alt="OWASP IL 2025" src="images/conferences/placeholder.svg" />
+  </p>
+<figcaption>OWASP IL 2025</figcaption>
+</figure>
+<figure>
+<p><img alt="OWASP IL 2026" src="images/conferences/placeholder.svg" />
+  </p>
+<figcaption>OWASP IL 2026</figcaption>
+</figure>
 <hr />
 <h2 id="get-involved">Get involved<a class="headerlink" href="#get-involved" title="Permanent link">&para;</a></h2>
 <ul>

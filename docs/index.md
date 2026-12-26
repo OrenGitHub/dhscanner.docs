@@ -113,7 +113,10 @@ only one of the problems. Deciding when a specific suspicious code path is
 
 To the best of our knowledge, dhscanner is the only open-source static
 analyzer that defines a proper API to the knowledge base representation of the
-code. The documentation of this API is maintained on [Hackage][kbapi].
+code. The documentation of this API is maintained on *[Hackage][kbapi]*.
+It is meant for both human and LLM consumption. The agents that steer the
+exploration loop use its auto-generated *[OpenAPI JSON schema][openapi]*. See the exact details in the
+*[GitHub Action][schema]*.
 
 !!! tip "Free and open source"
     Dhscanner is licensed under [AGPL-3.0][agpl]. You can start scanning your
@@ -123,14 +126,14 @@ code. The documentation of this API is maintained on [Hackage][kbapi].
 
 ## Real findings, in real code
 
-Dhscanner found a *path traversal ( CWE-22 )* in [formbricks][formbricks], a
-highly starred TypeScript application. The maintainers acknowledged it, and it
-was [fixed upstream in formbricks 4.0.0][formbricks-fix].
-
-We are now scanning applications listed on
-[HackerOne bug bounty programs][h1], looking for *real dataflows from user
-input to a real sink*: a request parameter that ends up in a redirect, an
-HTTP request, a database query or a file path.
+| Repository | Stars | Stack | Files | Endpoints | Scan time | Suspicious | Cost | Findings |
+|---|---|---|---|---|---|---|---|---|
+| [nopCommerce][nopcommerce] | 10.2k | C# / ASP.NET Core | | | | | | |
+| [DocuSeal][docuseal] | 19.4k | Ruby / Rails | | | | | | |
+| [NetBox][netbox] | 22.2k | Python / Django | | | | | | |
+| [Grafana][grafana] | 78.7k | Go | | | | | | |
+| [ThingsBoard][thingsboard] | 22.8k | Java / Spring | | | | | | |
+| [Ghost][ghost] | 56.1k | JavaScript / Express | | | | | | |
 
 ---
 
@@ -164,14 +167,25 @@ not leave your machine.*
 
 ---
 
-## Talks
+## Conferences
 
-- *OWASP IL 2025*: an objective way to compare SAST scanners, built on
-  dozens of real CVEs and their fixes. Where dhscanner catches the
-  vulnerability, where it raises a false alarm on the fix, and where it misses.
-  [Watch the announcement][owasp25].
-- *OWASP IL 2026* ( October ): letting AI drive the scan, and a live demo
-  of the formbricks finding.
+??? abstract "[IVD24][ivd24], [BIU][biu]: The art and misery of writing a real-life CI/CD SAST engine"
+    Designing a no-config, language and framework agnostic static analyzer,
+    and settling the real tradeoffs behind a highly parallel design.
+
+<figure markdown>
+  ![Israel Verification Day 2024, Bar-Ilan University](images/conferences/ivd-2024.jpg)
+</figure>
+
+<figure markdown>
+  ![OWASP IL 2025](images/conferences/placeholder.svg)
+  <figcaption>OWASP IL 2025</figcaption>
+</figure>
+
+<figure markdown>
+  ![OWASP IL 2026](images/conferences/placeholder.svg)
+  <figcaption>OWASP IL 2026</figcaption>
+</figure>
 
 ---
 
@@ -185,10 +199,16 @@ not leave your machine.*
 
 [agpl]: https://github.com/OrenGitHub/dhscanner.runner/blob/main/LICENSE
 [kbapi]: https://hackage.haskell.org/package/dhscanner-kbapi/docs/Kbapi.html
+[schema]: https://github.com/OrenGitHub/dhscanner.kbapi/blob/main/query.schema.json
+[openapi]: https://spec.openapis.org/oas/v3.0.3.html#schema-object
+[nopcommerce]: https://github.com/nopSolutions/nopCommerce
+[docuseal]: https://github.com/docusealco/docuseal
+[netbox]: https://github.com/netbox-community/netbox
+[grafana]: https://github.com/grafana/grafana
+[thingsboard]: https://github.com/thingsboard/thingsboard
+[ghost]: https://github.com/TryGhost/Ghost
+[ivd24]: https://sites.google.com/view/ivd-2024?pli=1&authuser=0
+[biu]: https://www.biu.ac.il/
 [sast]: https://en.wikipedia.org/wiki/Static_application_security_testing
-[formbricks]: https://github.com/formbricks/formbricks
-[formbricks-fix]: https://github.com/formbricks/formbricks/releases/tag/4.0.0
-[h1]: https://hackerone.com/opportunities/all/search?asset_types=SOURCE_CODE&ordering=Newest+programs
-[owasp25]: https://www.linkedin.com/posts/oren-ish-shalom-68156649_owasp-activity-7336662148623863810-MLCV
 [tau]: https://english.tau.ac.il/
 [issues]: https://github.com/OrenGitHub/dhscanner.runner/issues
