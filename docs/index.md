@@ -137,68 +137,6 @@ exploration loop use its auto-generated *[OpenAPI JSON schema][openapi]*. See th
 
 ---
 
-## How a scan works
-
-```mermaid
-flowchart LR
-    src[(your code)] --> map[build a map of<br/>the application]
-    map --> eps[list every<br/>endpoint]
-    eps --> agent{{AI agent reviews<br/>one endpoint at a time}}
-    agent --> verdict[verdict per endpoint<br/>+ reasoning]
-```
-
-1. *Map the application.* Every file is parsed, and imports, calls and
-   data flows are resolved across the whole code base.
-2. *List the endpoints.* Routes, handlers, their parameters and their auth
-   requirements.
-3. *Review each endpoint.* The AI agent asks targeted questions about the
-   map ( *does this parameter reach a SQL query ? is there an auth check
-   before it ?* ). Every question has a time limit, so a scan never hangs on
-   one corner of the code.
-4. *Report.* A verdict per endpoint ( safe, suspicious, or inconclusive
-   when the agent ran out of budget ), with its reasoning and the full trail
-   of questions it asked and answers it got.
-
-Supported languages:
-*JavaScript, TypeScript, Python, PHP, Ruby, Go, C# and Java*.
-
-Everything runs locally in a single `docker compose` stack. *Your code does
-not leave your machine.*
-
----
-
-## Conferences
-
-??? abstract "[IVD24][ivd24], [BIU][biu] The art and misery of writing a real-life CI/CD SAST engine"
-    Designing a no-config, language and framework agnostic static analyzer,
-    and settling the real tradeoffs behind a highly parallel design.
-
-<figure markdown>
-  ![Israel Verification Day 2024, Bar-Ilan University](images/conferences/ivd-2024.jpg)
-</figure>
-
-??? abstract "[OWASP25][appsecil25], [IL][israel] SAST in-depth: The Hard Truth of False Positives"
-    A curated set of real-life CVEs and their patches, showing why false alarms
-    in SAST remain so stubbornly hard to eliminate.
-
-<figure markdown>
-  ![OWASP AppSec Israel 2025, Tel Aviv](images/conferences/owasp-il-2025-a.jpg)
-</figure>
-
-??? abstract "[OWASP26][appsecil26], [IL][israel] LLMs as adaptive query planners for SAST"
-    A query-ready knowledge base of language and framework agnostic primitives,
-    driven adaptively by an LLM that spends its tokens on insight, not plumbing.
-
-<div class="video">
-  <iframe src="https://www.youtube-nocookie.com/embed/qxQ-kDdZk2o?start=238"
-          title="LLMs as adaptive query planners for SAST by Oren Ish Shalom"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          loading="lazy" allowfullscreen></iframe>
-</div>
-
----
-
 ## Get involved
 
 - *Run it* on an application you care about: [getting started](getting_started/cli.md).
@@ -217,11 +155,6 @@ not leave your machine.*
 [grafana]: https://github.com/grafana/grafana
 [thingsboard]: https://github.com/thingsboard/thingsboard
 [ghost]: https://github.com/TryGhost/Ghost
-[ivd24]: https://sites.google.com/view/ivd-2024?pli=1&authuser=0
-[biu]: https://www.biu.ac.il/
-[appsecil25]: https://appsecil.org/2025/
-[israel]: https://en.wikipedia.org/wiki/Israel
-[appsecil26]: https://appsecil.org/2026/
 [sast]: https://en.wikipedia.org/wiki/Static_application_security_testing
 [tau]: https://english.tau.ac.il/
 [issues]: https://github.com/OrenGitHub/dhscanner.runner/issues
