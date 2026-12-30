@@ -124,19 +124,6 @@ exploration loop use its auto-generated *[OpenAPI JSON schema][openapi]*. See th
 
 ---
 
-## Real findings, in real code
-
-| Repository | Stars | Stack | Files | Endpoints | Scan time | Suspicious | Cost | Findings |
-|---|---|---|---|---|---|---|---|---|
-| [nopCommerce][nopcommerce] | 10.2k | C# / ASP.NET Core | | | | | | |
-| [DocuSeal][docuseal] | 19.4k | Ruby / Rails | | | | | | |
-| [NetBox][netbox] | 22.2k | Python / Django | | | | | | |
-| [Grafana][grafana] | 78.7k | Go | | | | | | |
-| [ThingsBoard][thingsboard] | 22.8k | Java / Spring | | | | | | |
-| [Ghost][ghost] | 56.1k | JavaScript / Express | | | | | | |
-
----
-
 ## Get involved
 
 - *Run it* on an application you care about: [getting started](getting_started/cli.md).
@@ -149,12 +136,6 @@ exploration loop use its auto-generated *[OpenAPI JSON schema][openapi]*. See th
 [kbapi]: https://hackage.haskell.org/package/dhscanner-kbapi/docs/Kbapi.html
 [schema]: https://github.com/OrenGitHub/dhscanner.kbapi/blob/main/query.schema.json
 [openapi]: https://spec.openapis.org/oas/v3.0.3.html#schema-object
-[nopcommerce]: https://github.com/nopSolutions/nopCommerce
-[docuseal]: https://github.com/docusealco/docuseal
-[netbox]: https://github.com/netbox-community/netbox
-[grafana]: https://github.com/grafana/grafana
-[thingsboard]: https://github.com/thingsboard/thingsboard
-[ghost]: https://github.com/TryGhost/Ghost
 [sast]: https://en.wikipedia.org/wiki/Static_application_security_testing
 [tau]: https://english.tau.ac.il/
 [issues]: https://github.com/OrenGitHub/dhscanner.runner/issues

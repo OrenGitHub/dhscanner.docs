@@ -70,3 +70,11 @@
   border: 0;
   border-radius: 0.2rem;
 }
+
+/* compact tables: more columns fit without scrolling */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td { padding: .6em .8em; }
+
+/* evaluation table: keep the repository name and stars on one line */
+.md-typeset .scans td:first-child,
+.md-typeset .scans th:first-child { white-space: nowrap; }
