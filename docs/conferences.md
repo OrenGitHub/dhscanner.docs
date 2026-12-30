@@ -4,7 +4,7 @@ Dhscanner is part of the *open-source* security community. Our research team
 believes in sharing ideas and approaches that *proved effective* on *real-life*
 codebases. Though evaluating one's own work is inherently difficult, we try
 our best to be open and objective about the *limitations of our methods*.
-Below are the titles and TLDRs of our recent talks.
+Below are the titles and TLDRs of our recent talks ( oldest first ).
 
 ??? abstract "[IVD24][ivd24], [BIU][biu] The art and misery of writing a real-life CI/CD SAST engine"
     Designing a no-config, language and framework agnostic static analyzer,
