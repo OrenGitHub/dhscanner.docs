@@ -6,8 +6,8 @@ hide:
 # Evaluation
 
 Dhscanner believes in publishing its performance on *real-life* codebases.
-Even when the scan is long ( you know who you are, Grafana ! ), and the false
-positive rate is far from marginal. We are always looking for collaborators to
+Even when the false positive rate is suboptimal, and the scan is long
+( 48 minutes on Grafana, arrgghh ... we're working on it ! ). We are always looking for collaborators to
 help us improve the tradeoffs between *running time*, *precision* and *LLM cost*.
 
 <div class="scans" markdown>
