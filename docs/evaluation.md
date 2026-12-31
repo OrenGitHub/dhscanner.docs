@@ -14,7 +14,7 @@ help us improve the tradeoffs between *running time*, *precision* and *LLM cost*
 
 | Repository ( stars[^stars] ) | Language | Framework | Vulnerabilities | FP[^fp] | Files | Time[^time] | Cost[^cost] | Endpoints |
 |---|---|---|:---:|:---:|:---:|---|---|---|
-| [nopCommerce][nopcommerce] ( 10.2k ) | C# | asp.net | 1[^nop] ( [#8469][nop8469] ) | 26 | 4,119 | 21 min | $0.14 | 882 |
+| [nopCommerce][nopcommerce] ( 10.2k ) | C# | asp.net | 1[^nop]<sup>,</sup>[^disclosed] ( [#8469][nop8469] ) | 26 | 4,119 | 21 min | $0.14 | 882 |
 | [DocuSeal][docuseal] ( 19.4k ) | Ruby | rails | - | 13 | 521 | 2 min | $0.05 | 228 |
 | [NetBox][netbox] ( 22.2k ) | Python | django | - | 5 | 1,183 | 2 min | $0.01 | 44 |
 | [Grafana][grafana] ( 78.7k ) | Go | | - | 23 | 3,720 | 48 min | $0.08 | 258 |
@@ -38,3 +38,4 @@ help us improve the tradeoffs between *running time*, *precision* and *LLM cost*
 [^time]: Measured on a laptop: Intel Core i9-13900H, 32 GB RAM.
 [^cost]: Evaluated from the token consumption of the model used.
 [^nop]: Path traversal, arbitrary file write.
+[^disclosed]: Responsibly disclosed to vendor.
