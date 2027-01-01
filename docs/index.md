@@ -126,7 +126,7 @@ exploration loop use its auto-generated *[OpenAPI JSON schema][openapi]*. See th
 
 ## Get involved
 
-- *Run it* on an application you care about: [getting started](getting_started/cli.md).
+- *Run it* on an application you care about: [installation](installation.md).
 - *Missing a sink, sanitizer or framework ?* [Open an issue][issues] with a
   code example, and we will add it.
 - *Large open-source target ?* [Open an issue][issues], we are happy to

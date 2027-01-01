@@ -28,18 +28,10 @@ extra_css:
   - stylesheets/custom.css
 nav:
   - Home: index.md
+  - Installation: installation.md
   - Evaluation: evaluation.md
   - Conferences: conferences.md
-  - Getting Started:
-      - CLI: getting_started/cli.md
-  - Dhscanner Internals:
-      - Design: dhscanner_internals/design.md
-      - Rules: dhscanner_internals/rules.md
-  - Research:
-      - Scanning at scale: research/scanning_at_scale.md
-      - Heavy workloads: research/heavy_workloads.md
-  - Contribution:
-      - Usage: contribution/usage.md
+  - Collaboration: collaboration.md
 
 markdown_extensions:
   - toc:
