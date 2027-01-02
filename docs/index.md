@@ -64,14 +64,7 @@ only one of the problems. Deciding when a specific suspicious code path is
           - name: start dhscanner
             working-directory: dhscanner
             run: |
-              docker compose \
-                -f compose/compose.base.yaml \
-                -f compose/compose.app.yaml \
-                -f compose/compose.fronts.yaml \
-                -f compose/compose.prebuilt.yaml \
-                -f compose/compose.workers.yaml \
-                -f compose/compose.agent.yaml \
-                up -d
+              docker compose -f prebuilt.yaml up -d
               for i in $(seq 1 30); do
                 curl -s -o /dev/null http://127.0.0.1:8000/ && break
                 sleep 2
