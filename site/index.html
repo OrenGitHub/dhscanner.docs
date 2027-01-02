@@ -503,14 +503,7 @@ only one of the problems. Deciding when a specific suspicious code path is
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">start dhscanner</span>
 <span class="w">        </span><span class="nt">working-directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dhscanner</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">          </span><span class="no">docker compose \</span>
-<span class="w">            </span><span class="no">-f compose/compose.base.yaml \</span>
-<span class="w">            </span><span class="no">-f compose/compose.app.yaml \</span>
-<span class="w">            </span><span class="no">-f compose/compose.fronts.yaml \</span>
-<span class="w">            </span><span class="no">-f compose/compose.prebuilt.yaml \</span>
-<span class="w">            </span><span class="no">-f compose/compose.workers.yaml \</span>
-<span class="w">            </span><span class="no">-f compose/compose.agent.yaml \</span>
-<span class="w">            </span><span class="no">up -d</span>
+<span class="w">          </span><span class="no">docker compose -f prebuilt.yaml up -d</span>
 <span class="w">          </span><span class="no">for i in $(seq 1 30); do</span>
 <span class="w">            </span><span class="no">curl -s -o /dev/null http://127.0.0.1:8000/ &amp;&amp; break</span>
 <span class="w">            </span><span class="no">sleep 2</span>
